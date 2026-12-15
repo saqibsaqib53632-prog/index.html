@@ -1,22 +1,87 @@
-function addMember() {
-
-const name = document.getElementById("newMember").value.trim();
-const role = document.getElementById("newRole").value.trim();
-
-if(!name || !role){
-alert("Please enter member name and role");
-return;
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI-TECHNOCRATS</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#0f172a;
+color:white;
+text-align:center;
+margin:0;
 }
 
-const member = {name, role};
-
-let members = JSON.parse(localStorage.getItem("members")) || [];
-members.push(member);
-
-localStorage.setItem("members", JSON.stringify(members));
-
-renderMembers();
-
-document.getElementById("newMember").value="";
-document.getElementById("newRole").value="";
+header{
+background:#2563eb;
+padding:20px;
 }
+
+.card{
+background:#1e293b;
+margin:20px;
+padding:20px;
+border-radius:10px;
+}
+
+button{
+padding:10px 20px;
+background:#00d4ff;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+input{
+padding:10px;
+margin:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🤖 AI-TECHNOCRATS</h1>
+<p>Building the Future with Artificial Intelligence</p>
+</header>
+
+<div class="card">
+<h2>About Us</h2>
+<p>
+AI-TECHNOCRATS is a community focused on AI,
+Machine Learning, Python, Programming and Networking.
+</p>
+</div>
+
+<div class="card">
+<h2>Our Members</h2>
+
+<h3>HASHIM</h3>
+<p>Host & Creator</p>
+
+<h3>Fahed Syed</h3>
+<p>Programming Expert</p>
+
+<h3>Tafazul</h3>
+<p>Python & Networking Expert</p>
+</div>
+
+<div class="card">
+<h2>AI Bill Predictor</h2>
+
+<input type="number" id="units" placeholder="Enter Units">
+
+<button onclick="predictBill()">Predict</button>
+
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>Smart Calculator</h2>
+
+<input type="text" id="calc">
+
+<br><br>
+
+<button onclick="calculate()">Calculate</button>
+
+<p id="answer"></p>
+</div>
