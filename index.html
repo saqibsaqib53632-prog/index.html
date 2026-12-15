@@ -1,201 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI-TECHNOCRATS</title>
+function addMember() {
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+const name = document.getElementById("newMember").value.trim();
+const role = document.getElementById("newRole").value.trim();
 
-<style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
+if(!name || !role){
+alert("Please enter member name and role");
+return;
 }
 
-body{
-background:#0f172a;
-color:white;
-overflow-x:hidden;
-}
+const member = {name, role};
 
-header{
-background:linear-gradient(135deg,#00d4ff,#6366f1);
-padding:25px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-box-shadow:0 5px 25px rgba(0,0,0,.3);
-}
+let members = JSON.parse(localStorage.getItem("members")) || [];
+members.push(member);
 
-.logo{
-display:flex;
-align-items:center;
-gap:15px;
-}
+localStorage.setItem("members", JSON.stringify(members));
 
-.logo-icon{
-width:65px;
-height:65px;
-border-radius:50%;
-background:white;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:28px;
-font-weight:bold;
-color:#6366f1;
-}
+renderMembers();
 
-.logo h1{
-font-size:2rem;
+document.getElementById("newMember").value="";
+document.getElementById("newRole").value="";
 }
-
-.hero{
-padding:80px 10%;
-text-align:center;
-background:linear-gradient(to right,#111827,#0f172a);
-}
-
-.hero h2{
-font-size:3rem;
-color:#00d4ff;
-margin-bottom:15px;
-}
-
-.hero p{
-max-width:900px;
-margin:auto;
-line-height:1.8;
-font-size:18px;
-}
-
-.section{
-padding:60px 10%;
-}
-
-.section-title{
-text-align:center;
-font-size:2.2rem;
-margin-bottom:40px;
-color:#00d4ff;
-}
-
-.members{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:30px;
-}
-
-.card{
-background:#1e293b;
-padding:25px;
-border-radius:20px;
-transition:.4s;
-box-shadow:0 10px 25px rgba(0,0,0,.3);
-}
-
-.card:hover{
-transform:translateY(-8px);
-}
-
-.member-name{
-font-size:1.6rem;
-font-weight:700;
-color:#38bdf8;
-margin-bottom:10px;
-}
-
-.role{
-color:#facc15;
-margin-bottom:15px;
-}
-
-.buttons{
-display:flex;
-flex-wrap:wrap;
-gap:10px;
-margin-top:15px;
-}
-
-.btn{
-padding:10px 15px;
-border:none;
-border-radius:8px;
-text-decoration:none;
-background:#00d4ff;
-color:black;
-font-weight:bold;
-}
-
-.projects{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:25px;
-}
-
-.project{
-background:#1e293b;
-padding:25px;
-border-radius:20px;
-}
-
-input,textarea{
-width:100%;
-padding:12px;
-margin-top:10px;
-border:none;
-border-radius:8px;
-}
-
-button{
-padding:12px 18px;
-margin-top:15px;
-background:#00d4ff;
-border:none;
-font-weight:bold;
-border-radius:8px;
-cursor:pointer;
-}
-
-.result{
-margin-top:15px;
-font-size:1.2rem;
-color:#22c55e;
-}
-
-.calc-grid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:10px;
-}
-
-.calc-grid button{
-padding:15px;
-font-size:18px;
-}
-
-#display{
-height:55px;
-font-size:20px;
-}
-
-canvas{
-background:white;
-border-radius:15px;
-padding:15px;
-margin-top:20px;
-max-width:100%;
-}
-
-.admin{
-background:#111827;
-padding:25px;
-border-radius:20px;
-}
-
-footer{
-text-align:center;
-padding:30px;
