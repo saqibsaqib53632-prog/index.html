@@ -1,33 +1,396 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI-TECHNOCRATS</title>
-  <meta name="description" content="AI-TECHNOCRATS - a team of builders exploring Artificial Intelligence, programming and networking." />
-  <link rel="icon" href="logo.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600&family=Righteous&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI-TECHNOCRATS</title>
+<meta name="description" content="AI-TECHNOCRATS - a team exploring AI, programming and networking." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><polygon points='60,6 107,33 107,87 60,114 13,87 13,33' fill='%2300e5ff'/></svg>" />
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600&family=Righteous&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#070a16;--card:#0f1430cc;--line:#22294d;--text:#e8ecff;--muted:#8e97c4;--c1:#00e5ff;--c2:#9b5cff;--c3:#ff4fa3;--grad:linear-gradient(135deg,var(--c1),var(--c2))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.bg-glow{position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(130px);opacity:.25;z-index:-1}
+.g1{background:var(--c1);top:-150px;left:-150px}
+.g2{background:var(--c2);bottom:-150px;right:-150px}
+.nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 5vw;background:#070a16cc;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:'Orbitron',sans-serif;font-weight:700;letter-spacing:1px}
+.brand svg{width:38px;height:38px}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:.2s}
+nav a:hover{color:var(--c1)}
+.btn{display:inline-block;background:var(--grad);color:#05060f;border:none;padding:11px 24px;border-radius:30px;font:600 .95rem 'Poppins',sans-serif;cursor:pointer;text-decoration:none;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #00e5ff44}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--c2)}
+.btn.small{padding:6px 16px;font-size:.8rem}
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 5vw}
+.hero-logo{width:150px;height:150px;filter:drop-shadow(0 0 25px #00e5ff88);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.hero h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2.2rem,7vw,5rem);letter-spacing:3px;margin-top:16px}
+.hero h1 span,h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--muted);font-size:1.15rem;margin:10px 0 28px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.section{padding:70px 5vw;max-width:1200px;margin:auto}
+h2{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);text-align:center;margin-bottom:34px}
+h3{font-family:'Rajdhani',sans-serif;font-size:1.4rem;margin-bottom:10px;color:var(--c1)}
+.grid{display:grid;gap:22px}
+.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(8px);margin-bottom:22px}
+.card p{margin-bottom:10px;color:#c9d0f5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:14px}
+.chips li{border:1px solid var(--c2);border-radius:20px;padding:3px 14px;font-size:.8rem;color:var(--c1)}
+.member{text-align:center;transition:.3s}
+.member:hover{transform:translateY(-6px);border-color:var(--c1);box-shadow:0 10px 35px #9b5cff33}
+.avatar{width:86px;height:86px;margin:0 auto 14px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font:700 2rem 'Orbitron',sans-serif;color:#05060f}
+.mname{font-size:1.9rem;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f0{font-family:'Orbitron',sans-serif;font-weight:900}
+.f1{font-family:'Audiowide',cursive}
+.f2{font-family:'Righteous',cursive}
+.mrole{color:var(--muted);margin:6px 0 16px;font-size:.9rem}
+.contact-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.contact-row a{text-decoration:none;font-size:.8rem;padding:6px 14px;border-radius:20px;border:1px solid var(--line);color:var(--text);transition:.2s}
+.contact-row a:hover{background:var(--grad);color:#05060f;border-color:transparent}
+.chart-box{position:relative;height:300px}
+label{display:block;margin:12px 0 4px;color:var(--muted);font-size:.85rem}
+input,select,textarea{width:100%;background:#0a0e24;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--c1)}
+form .btn,.project .btn{margin-top:14px}
+.pill{background:var(--grad);color:#05060f;border-radius:20px;padding:2px 12px;font-size:.75rem;font-weight:600}
+.ptitle{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ptitle h3{margin:0}
+.result{margin-top:16px;padding:14px;border-radius:12px;background:#0a0e24;border:1px dashed var(--c2);font-size:1.1rem}
+.muted{color:var(--muted)}
+.calc-wrap{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:22px;margin-top:14px}
+@media(max-width:760px){.calc-wrap{grid-template-columns:1fr}}
+.calc{background:#0a0e24;border:1px solid var(--line);border-radius:18px;padding:16px}
+#calcDisplay{font-size:1.5rem;text-align:right;font-family:'Rajdhani',sans-serif}
+.calc-out{text-align:right;min-height:34px;font-size:1.4rem;color:var(--c1);padding:6px 4px;font-family:'Rajdhani',sans-serif}
+.modebar{display:flex;justify-content:space-between;margin-bottom:8px}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.keys button{padding:12px 0;border-radius:12px;border:1px solid var(--line);background:#141a3c;color:var(--text);font:600 1rem 'Rajdhani',sans-serif;cursor:pointer;transition:.15s}
+.keys button:hover{border-color:var(--c1)}
+.keys button.op{color:var(--c1)}
+.keys button.fn{color:var(--c3);font-size:.9rem}
+.keys button.eq{background:var(--grad);color:#05060f;grid-column:span 2}
+.history ul{list-style:none;max-height:340px;overflow:auto}
+.history li{padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;color:#c9d0f5;font-size:.9rem}
+.history li:hover{color:var(--c1)}
+.history h4{color:var(--c1);margin-bottom:6px}
+.modal{position:fixed;inset:0;background:#000a;z-index:100;display:grid;place-items:center;padding:16px}
+.hidden{display:none!important}
+.modal-card{background:#0f1430;border:1px solid var(--c2);border-radius:20px;padding:28px;width:min(480px,100%);max-height:90vh;overflow:auto;position:relative}
+.modal-card input{margin-bottom:10px}
+.close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--text);font-size:1.2rem;cursor:pointer}
+.admin-list{list-style:none;margin:14px 0}
+.admin-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.admin-list button{background:#ff4fa322;border:1px solid var(--c3);color:var(--c3);border-radius:8px;padding:3px 10px;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:10px}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
+</style>
 </head>
 <body>
-  <div class="bg-glow g1"></div><div class="bg-glow g2"></div>
 
-  <header class="nav">
-    <a class="brand" href="#home"><img src="logo.svg" alt="AI-TECHNOCRATS logo" /><span>AI-TECHNOCRATS</span></a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#team">Team</a>
-      <a href="#stats">Insights</a>
-      <a href="#projects">Our Projects</a>
-      <a href="#contact">Collab</a>
-      <button id="adminBtn" class="btn small ghost">🔐 Admin</button>
-    </nav>
-  </header>
+<!-- Logo definition (used twice below) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#9b5cff"/>
+    </linearGradient>
+    <symbol id="logo" viewBox="0 0 120 120">
+      <polygon points="60,6 107,33 107,87 60,114 13,87 13,33" fill="#0b0f1f" stroke="url(#lg)" stroke-width="5"/>
+      <g stroke="url(#lg)" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M30 78 L48 42 L60 62 L72 42 L90 78"/><path d="M40 70 H80"/>
+      </g>
+      <g fill="#00e5ff"><circle cx="48" cy="42" r="5"/><circle cx="72" cy="42" r="5"/><circle cx="30" cy="78" r="4"/><circle cx="90" cy="78" r="4"/></g>
+      <circle cx="60" cy="62" r="6" fill="#9b5cff"/>
+    </symbol>
+  </defs>
+</svg>
 
-  <main>
-    <section id="home" class="hero">
-      <img class="hero-logo" src="logo.svg" alt="AI-TECHNOCRATS logo" />
-      <h1>AI-<span>TECHNOCRATS</span></h1>
-      <p
+<div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+
+<header class="nav">
+  <a class="brand" href="#home"><svg viewBox="0 0 120 120"><use href="#logo"/></svg><span>AI-TECHNOCRATS</span></a>
+  <nav>
+    <a href="#about">About</a><a href="#team">Team</a><a href="#stats">Insights</a>
+    <a href="#projects">Our Projects</a><a href="#contact">Collab</a>
+    <button id="adminBtn" class="btn small ghost">🔐 Admin</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <svg class="hero-logo" viewBox="0 0 120 120"><use href="#logo"/></svg>
+    <h1>AI-<span>TECHNOCRATS</span></h1>
+    <p class="tag">Building the future with Code, Data &amp; Intelligence</p>
+    <div class="cta"><a href="#projects" class="btn">Explore Projects</a><a href="#contact" class="btn ghost">Collaborate</a></div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About <span>AI</span></h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>What is Artificial Intelligence?</h3>
+        <p>Artificial Intelligence (AI) is the science of making machines learn, reason and make decisions the way humans do. From recommending a song to detecting diseases, AI turns raw data into smart action.</p>
+        <p>It is powered by <b>Machine Learning</b> (learning patterns from data), <b>Deep Learning</b> (neural networks), <b>NLP</b> (understanding language) and <b>Computer Vision</b> (understanding images).</p>
+      </div>
+      <div class="card">
+        <h3>Who are we?</h3>
+        <p><b>AI-TECHNOCRATS</b> is a passionate tech team that loves programming, Python, networking and machine learning. We build practical projects, share knowledge and welcome collaboration.</p>
+        <ul class="chips"><li>Machine Learning</li><li>Python</li><li>Web Dev</li><li>Networking</li><li>Data Science</li><li>Automation</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="section">
+    <h2>Our <span>Members</span></h2>
+    <div id="teamGrid" class="grid three"></div>
+  </section>
+
+  <section id="stats" class="section">
+    <h2>Team <span>Insights</span></h2>
+    <div class="grid two">
+      <div class="card"><h3>Skill Focus (Pie)</h3><div class="chart-box"><canvas id="pieChart"></canvas></div></div>
+      <div class="card"><h3>Skill Strength (Bar)</h3><div class="chart-box"><canvas id="barChart"></canvas></div></div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2>Our <span>Projects</span></h2>
+
+    <div class="card project">
+      <div class="ptitle"><span class="pill">Project 01</span><h3>⚡ Electricity Bill Predictor (Machine Learning)</h3></div>
+      <p>A Linear Regression model trained live in your browser on sample data. Enter the units and it predicts the bill.</p>
+      <div class="grid two">
+        <div>
+          <label for="units">Units consumed (kWh)</label>
+          <input id="units" type="number" min="0" placeholder="e.g. 250" />
+          <button id="predictBtn" class="btn">Predict Bill</button>
+          <div id="mlResult" class="result">Enter units and press Predict.</div>
+          <small id="mlModel" class="muted"></small>
+        </div>
+        <div class="chart-box"><canvas id="mlChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card project">
+      <div class="ptitle"><span class="pill">Project 02</span><h3>🧮 Smart Calculator</h3></div>
+      <p>Supports + − × ÷, ^, %, brackets, √, sin/cos/tan, log, ln, π, e and factorial. Keyboard works too.</p>
+      <div class="calc-wrap">
+        <div class="calc">
+          <input id="calcDisplay" placeholder="0" autocomplete="off" />
+          <div id="calcOut" class="calc-out">&nbsp;</div>
+          <div class="modebar"><button id="degBtn" class="btn small ghost">DEG</button><button id="histClear" class="btn small ghost">Clear history</button></div>
+          <div id="calcKeys" class="keys"></div>
+        </div>
+        <div class="history"><h4>History</h4><ul id="calcHistory"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Collab &amp; <span>Feedback</span></h2>
+    <div class="card">
+      <p>Want to collaborate or share feedback? Fill this form and it opens your email app addressed to <b>astrontt8@gmail.com</b>.</p>
+      <form id="feedbackForm">
+        <div class="grid two">
+          <div><label for="fName">Your name</label><input id="fName" required /></div>
+          <div><label for="fEmail">Your email</label><input id="fEmail" type="email" required /></div>
+        </div>
+        <label for="fType">Type</label>
+        <select id="fType"><option>Collaboration</option><option>Feedback</option></select>
+        <label for="fMsg">Message</label>
+        <textarea id="fMsg" rows="5" required></textarea>
+        <button class="btn" type="submit">Send via Email</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> AI-TECHNOCRATS · Built with ❤️ by Hashim &amp; team</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <button id="closeModal" class="close">✕</button>
+    <div id="loginView">
+      <h3>🔐 Admin Login</h3>
+      <input id="passInput" type="password" placeholder="Enter passcode" />
+      <button id="loginBtn" class="btn">Unlock</button>
+      <div id="loginMsg" class="muted"></div>
+    </div>
+    <div id="adminView" class="hidden">
+      <h3>Manage Members</h3>
+      <form id="memberForm">
+        <input id="mName" placeholder="Name" required />
+        <input id="mRole" placeholder="Role / expertise" required />
+        <input id="mEmail" type="email" placeholder="Email" />
+        <input id="mPhone" placeholder="Phone with country code, e.g. 919876543210" />
+        <button class="btn" type="submit">➕ Add Member</button>
+      </form>
+      <ul id="adminList" class="admin-list"></ul>
+      <div class="row">
+        <button id="resetBtn" class="btn small ghost">Reset to default</button>
+        <button id="logoutBtn" class="btn small">Lock</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+/* ====== SETTINGS: edit these ====== */
+const ADMIN_PASSCODE = "6886";
+const TEAM_EMAIL = "astrontt8@gmail.com";
+// Phone = country code + number, no + or spaces (example: 919876543210)
+const DEFAULT_MEMBERS = [
+  { name: "HASHIM",     role: "Host & Creator",                email: "astrontt8@gmail.com", phone: "910000000000" },
+  { name: "FAHED SYED", role: "Expert in Programming",         email: "astrontt8@gmail.com", phone: "910000000000" },
+  { name: "TAFAZUL",    role: "Expert in Python & Networking", email: "astrontt8@gmail.com", phone: "910000000000" }
+];
+/* ================================== */
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+$("#year").textContent = new Date().getFullYear();
+
+/* ---- Members + Admin ---- */
+function loadMembers() {
+  try { const s = JSON.parse(localStorage.getItem("ait_members")); if (Array.isArray(s) && s.length) return s; } catch (e) {}
+  return DEFAULT_MEMBERS.map((m) => ({ ...m }));
+}
+function saveMembers() { try { localStorage.setItem("ait_members", JSON.stringify(members)); } catch (e) {} }
+let members = loadMembers();
+
+function renderTeam() {
+  $("#teamGrid").innerHTML = members.map((m, i) => {
+    const phone = (m.phone || "").replace(/\D/g, "");
+    const links = [];
+    if (phone) links.push(`<a href="tel:+${phone}">📞 Call</a>`);
+    if (m.email) links.push(`<a href="mailto:${esc(m.email)}">✉️ Email</a>`);
+    if (phone) links.push(`<a href="https://wa.me/${phone}?text=${encodeURIComponent("Hi " + m.name + ", I found you on AI-TECHNOCRATS!")}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
+    return `<div class="card member">
+      <div class="avatar">${esc(m.name.charAt(0).toUpperCase())}</div>
+      <div class="mname f${i % 3}">${esc(m.name)}</div>
+      <div class="mrole">${esc(m.role)}</div>
+      <div class="contact-row">${links.join("")}</div></div>`;
+  }).join("");
+}
+function renderAdminList() {
+  $("#adminList").innerHTML = members.map((m, i) => `<li><span><b>${esc(m.name)}</b> - ${esc(m.role)}</span><button data-i="${i}">Remove</button></li>`).join("");
+}
+const modal = $("#modal");
+$("#adminBtn").onclick = () => { modal.classList.remove("hidden"); $("#passInput").focus(); };
+$("#closeModal").onclick = () => modal.classList.add("hidden");
+modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+function login() {
+  if ($("#passInput").value === ADMIN_PASSCODE) {
+    $("#loginView").classList.add("hidden");
+    $("#adminView").classList.remove("hidden");
+    $("#loginMsg").textContent = "";
+    renderAdminList();
+  } else { $("#loginMsg").textContent = "❌ Wrong passcode"; }
+  $("#passInput").value = "";
+}
+$("#loginBtn").onclick = login;
+$("#passInput").addEventListener("keydown", (e) => { if (e.key === "Enter") login(); });
+$("#logoutBtn").onclick = () => {
+  $("#adminView").classList.add("hidden");
+  $("#loginView").classList.remove("hidden");
+  modal.classList.add("hidden");
+};
+$("#memberForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  members.push({ name: $("#mName").value.trim(), role: $("#mRole").value.trim(), email: $("#mEmail").value.trim(), phone: $("#mPhone").value.trim() });
+  saveMembers(); renderTeam(); renderAdminList(); e.target.reset();
+});
+$("#adminList").addEventListener("click", (e) => {
+  const i = e.target.dataset.i;
+  if (i === undefined) return;
+  members.splice(+i, 1); saveMembers(); renderTeam(); renderAdminList();
+});
+$("#resetBtn").onclick = () => {
+  if (!confirm("Reset members to default?")) return;
+  members = DEFAULT_MEMBERS.map((m) => ({ ...m }));
+  saveMembers(); renderTeam(); renderAdminList();
+};
+renderTeam();
+
+/* ---- Pie + Bar charts ---- */
+function drawCharts() {
+  if (typeof Chart === "undefined") return;
+  Chart.defaults.color = "#aab3e6";
+  Chart.defaults.font.family = "Poppins";
+  const colors = ["#00e5ff", "#9b5cff", "#ff4fa3", "#ffc857", "#4ade80"];
+  new Chart($("#pieChart"), {
+    type: "pie",
+    data: { labels: ["Python", "Web Dev", "Networking", "Machine Learning", "Other"],
+            datasets: [{ data: [30, 20, 15, 25, 10], backgroundColor: colors, borderColor: "#070a16", borderWidth: 3 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+  });
+  new Chart($("#barChart"), {
+    type: "bar",
+    data: { labels: ["Programming", "Python", "Networking", "ML / AI", "Design"],
+            datasets: [{ label: "Team skill level (%)", data: [90, 88, 80, 75, 70], backgroundColor: colors, borderRadius: 8 }] },
+    options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100, grid: { color: "#22294d" } }, x: { grid: { display: false } } } }
+  });
+}
+drawCharts();
+
+/* ---- ML: Linear Regression (units -> bill) ---- */
+const TRAIN = [[50,380],[80,570],[100,700],[120,830],[150,1010],[180,1190],[200,1330],[240,1580],[300,1950],[350,2260],[400,2590],[450,2880]];
+function trainLinear(data) {
+  const n = data.length;
+  const mx = data.reduce((s, d) => s + d[0], 0) / n;
+  const my = data.reduce((s, d) => s + d[1], 0) / n;
+  let num = 0, den = 0;
+  data.forEach(([x, y]) => { num += (x - mx) * (y - my); den += (x - mx) ** 2; });
+  const m = num / den, b = my - m * mx;
+  let ssRes = 0, ssTot = 0;
+  data.forEach(([x, y]) => { ssRes += (y - (m * x + b)) ** 2; ssTot += (y - my) ** 2; });
+  return { m, b, r2: 1 - ssRes / ssTot };
+}
+const model = trainLinear(TRAIN);
+const predict = (u) => model.m * u + model.b;
+$("#mlModel").textContent = `Model: bill = ${model.m.toFixed(2)} × units + ${model.b.toFixed(2)}  (R² = ${model.r2.toFixed(4)})`;
+
+let mlChart;
+function drawML(userUnits) {
+  if (typeof Chart === "undefined") return;
+  if (mlChart) mlChart.destroy();
+  const datasets = [
+    { type: "scatter", label: "Training data", data: TRAIN.map(([x, y]) => ({ x, y })), backgroundColor: "#00e5ff" },
+    { type: "line", label: "Regression line", data: [0, 500].map((x) => ({ x, y: predict(x) })), borderColor: "#9b5cff", pointRadius: 0 }
+  ];
+  if (userUnits != null) datasets.push({ type: "scatter", label: "Your prediction", data: [{ x: userUnits, y: predict(userUnits) }], backgroundColor: "#ff4fa3", pointRadius: 8 });
+  mlChart = new Chart($("#mlChart"), {
+    type: "scatter",
+    data: { datasets },
+    options: { maintainAspectRatio: false, scales: {
+      x: { type: "linear", title: { display: true, text: "Units (kWh)" }, grid: { color: "#22294d" } },
+      y: { title: { display: true, text: "Bill (₹)" }, grid: { color: "#22294d" } } } }
+  });
+}
+drawML();
+function doPredict() {
+  const u = parseFloat($("#units").value);
+  if (isNaN(u) || u < 0) { $("#mlResult").textContent = "⚠️ Please enter a valid number of units."; return; }
+  $("#mlResult").innerHTML = `For <b>${u}</b> units, predicted bill ≈ <b style="color:#00e5ff">₹ ${predict(u).toFixed(2)}</b>`;
+  drawML(u);
+}
+$("#predictBtn").onclick = doPredict;
+$("#units").addEventListener("keydown", (e) => { if (e.key === "Enter") doPredict(); });
+
+/* ---- Smart Calculator (safe parser, no eval) ---- */
+let degMode = true;
+function calcEval(src) {
+  const s = src.replace(/×/g, "*").replace(/÷/g, "/").replace(/π/g, "pi").replace(/√/g, "sqrt").replace(/\s+/g, "");
+  let i = 0;
+  const peek = () => s[i];
+  const toRad = (x) => (degMode ? (x * Math.PI) / 180 : x);
+  const fact = (n) => { if (n < 0 || !Number.isInteger(n) || n > 170) throw new Error("Bad factorial"); let r = 1; for (let k = 2; k <= n; k++) r *= k; return r; };
+  const funcs = { sin: (x) => Math.sin(toRad(x)), cos: (x) => Math.cos(toRad(x)), tan: (x) => Math.tan(toRad(x)), sqrt: Math.sqrt, log: Math.log10, ln: Math.log, abs: Math.abs };
+  function expr() { let v = term(); while (peek() === "+" || peek() === "-") { const o = s[i++]; const r = term(); v = o === "+" ? v + r : v - r; } return v; }
+  function term() { let v = unary(); while (peek() === "*" || peek() === "/") { const o = s[i++]; const r
